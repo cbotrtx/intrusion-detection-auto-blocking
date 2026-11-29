@@ -1,0 +1,26 @@
+== version ==
+1.1.0
+== nginx-bad-request: logpath, actions, ignoreip, ignoreself ==
+Current monitored log file(s):
+|- /var/log/nginx/access.log
+`- /var/log/nginx/lab-access.log
+The jail nginx-bad-request has the following actions:
+ufw
+No IP address/network is ignored
+True
+== nginx-botsearch: logpath, actions, ignoreip, ignoreself ==
+Current monitored log file(s):
+`- /var/log/nginx/error.log
+The jail nginx-botsearch has the following actions:
+ufw
+No IP address/network is ignored
+True
+before ban: 127.0.0.2=200
+== ban ==
+1
+== ufw rules mentioning 127.0.0.2 ==
+Anywhere                   REJECT      127.0.0.2                  # by Fail2Ban after 0 attempts against nginx-bad-request
+after ban:  127.0.0.2=200  127.0.0.1=200
+== unban ==
+1
+ufw rules left for 127.0.0.2: 0

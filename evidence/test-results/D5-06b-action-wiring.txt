@@ -1,0 +1,20 @@
+== was 127.0.0.2 banned in the last round? ==
+07:13:49,126 fail2ban.actions        [3089]: NOTICE  [nginx-waf] Unban 127.0.0.2
+07:18:53,090 fail2ban.actions        [3089]: NOTICE  [nginx-waf] Ban 127.0.0.2
+07:18:57,117 fail2ban.actions        [3089]: NOTICE  [nginx-waf] Unban 127.0.0.2
+0
+== what Fail2ban parsed for nginx-waf actions ==
+addaction', 'lab-alert'
+addaction', 'nftables'
+addaction', 'ufw'
+== restart just this jail ==
+OK
+The jail nginx-waf has the following actions:
+nftables, lab-alert
+== alert file ==
+{"event": "ban", "failures": "5", "ip": "127.0.0.2", "jail": "nginx-waf", "recent_paths": ["/d5-alert-1", "/d5-alert-2", "/d5-alert-3", "/d5-alert-4", "/d5-alert-5"], "time": "2026-11-29T07:24:06+05:30"}
+== alert file after unban ==
+{"event": "unban", "failures": "0", "ip": "127.0.0.2", "jail": "nginx-waf", "recent_paths": [], "time": "2026-11-29T07:24:10+05:30"}
+== journal ==
+BAN 127.0.0.2 jail=nginx-waf failures=5 paths=/d5-alert-1,/d5-alert-2,/d5-alert-3,/d5-alert-4,/d5-alert-5
+UNBAN 127.0.0.2 jail=nginx-waf failures=0 paths=

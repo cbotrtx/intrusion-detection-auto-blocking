@@ -1,0 +1,35 @@
+start 07:13:38: attacker legit page=200
+07:13:38 attack 1: 403
+07:13:39 attack 2: 403
+07:13:40 attack 3: 403
+07:13:41 attack 4: 403
+07:13:42 attack 5: 403
+07:13:43 attack 6: 000
+07:13:44 attack 7: 000
+== jail status ==
+   |- Currently banned:	1
+   |- Total banned:	1
+   `- Banned IP list:	127.0.0.2
+== nftables table made by Fail2ban ==
+table inet f2b-table {
+	set addr-set-nginx-waf {
+		type ipv4_addr
+		elements = { 127.0.0.2 }
+	}
+
+	chain f2b-chain {
+		type filter hook input priority filter - 1; policy accept;
+		tcp dport { 80, 443 } ip saddr @addr-set-nginx-waf reject with icmp port-unreachable
+	}
+}
+07:13:49 after ban: attacker=000  operator=200
+== fail2ban log ==
+07:13:38,940 fail2ban.filter         [3089]: INFO    [nginx-waf] Found 127.0.0.2 - 2026-11-29 07:13:38
+07:13:39,811 fail2ban.filter         [3089]: INFO    [nginx-waf] Found 127.0.0.2 - 2026-11-29 07:13:39
+07:13:40,836 fail2ban.filter         [3089]: INFO    [nginx-waf] Found 127.0.0.2 - 2026-11-29 07:13:40
+07:13:41,863 fail2ban.filter         [3089]: INFO    [nginx-waf] Found 127.0.0.2 - 2026-11-29 07:13:41
+07:13:42,888 fail2ban.filter         [3089]: INFO    [nginx-waf] Found 127.0.0.2 - 2026-11-29 07:13:42
+07:13:42,977 fail2ban.actions        [3089]: NOTICE  [nginx-waf] Ban 127.0.0.2
+== unban ==
+1
+07:13:50 after unban: attacker=200

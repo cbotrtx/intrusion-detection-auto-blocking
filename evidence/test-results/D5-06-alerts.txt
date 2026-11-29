@@ -1,0 +1,9 @@
+valid call exit: 0
+refusing: not an IP address
+injection exit: 2
+no /tmp/pwned (good)
+{"event": "ban", "failures": "5", "ip": "127.0.0.2", "jail": "manual-test", "recent_paths": ["/d5-sqli-2", "/d5-sqli-3", "/d5-sqli-4", "/d5-sqli-5", "/"], "time": "2026-11-29T07:18:11+05:30"}
+2026-11-29T07:18:11+05:30 lab-host lab-alert[363953]: BAN 127.0.0.2 jail=manual-test failures=5 paths=/d5-sqli-2,/d5-sqli-3,/d5-sqli-4,/d5-sqli-5,/
+== alert file ==
+== journal ==
+2026-11-29T07:18:11+05:30 lab-host lab-alert[363953]: BAN 127.0.0.2 jail=manual-test failures=5 paths=/d5-sqli-2,/d5-sqli-3,/d5-sqli-4,/d5-sqli-5,/

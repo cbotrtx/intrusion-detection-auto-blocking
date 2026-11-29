@@ -1,0 +1,49 @@
+== fail2ban ==
+2026-11-29 06:45:32,194 fail2ban                [276683]: ERROR   Permission denied to socket: /var/run/fail2ban/fail2ban.sock, (you must be root)
+active
+Status
+|- Number of jail:	2
+`- Jail list:	nginx-bad-request, nginx-botsearch
+== jail.d files ==
+defaults-debian.conf
+== jail.local (no comments) ==
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+banaction = ufw
+banaction_allports = ufw
+ignoreself = true
+[sshd]
+enabled = false
+[nginx-botsearch]
+enabled = true
+backend = auto
+port    = http,https
+[nginx-bad-request]
+enabled = true
+backend = auto
+port    = http,https
+== banaction in effect ==
+banaction = ufw
+banaction_allports = ufw
+banaction = nftables
+banaction_allports = nftables[type=allports]
+== ufw ==
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+== ufw accepts lo before user rules? ==
+21:-A ufw-before-input -i lo -j ACCEPT
+== nftables tables ==
+table ip filter
+table ip6 filter
+table ip nat
+table ip mangle
+table ip6 nat
+table ip6 mangle
+== loopback range ==
+lo 127.0.0.1/8
+== can 127.0.0.2 reach the lab? ==
+200

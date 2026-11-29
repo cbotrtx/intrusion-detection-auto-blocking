@@ -1,0 +1,22 @@
+== configuration ==
+PASS  fail2ban running (active)
+PASS  nginx-waf jail loaded (1)
+PASS  all 3 jails ban via nftables (3)
+PASS  alert action attached (1)
+PASS  operator address ignored (1)
+PASS  alert script owner/mode (root 755)
+PASS  alert log mode/owner (640 root:adm)
+PASS  filter matches every WAF 403 (29)
+== live attack from 127.0.0.2 ==
+PASS  attacker reaches site first (200)
+PASS  WAF blocked 1 to 5 attacks before the ban (yes)
+PASS  ban kicked in during the attack (yes)
+PASS  attacker banned by fail2ban (1)
+PASS  attacker cut off (000)
+PASS  operator unaffected (200)
+PASS  ban alert written (1)
+PASS  ban alert in journal (1)
+PASS  unban restores access (200)
+== regression ==
+PASS  Day 3 suite (0 failed)
+== 18 passed, 0 failed ==

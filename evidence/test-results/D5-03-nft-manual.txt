@@ -1,0 +1,11 @@
+before: 127.0.0.2=200
+== temporary table ==
+table inet labtest {
+	chain input {
+		type filter hook input priority filter - 1; policy accept;
+		ip saddr 127.0.0.2 tcp dport { 80, 443 } reject with tcp reset
+	}
+}
+during: 127.0.0.2=000  127.0.0.1=200
+after removing: 127.0.0.2=200
+labtest tables left: 0

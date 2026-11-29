@@ -1,0 +1,13 @@
+== jail.local banaction ==
+6:banaction = nftables
+7:banaction_allports = nftables[type=allports]
+OK: configuration test is successful
+== restart all jails ==
+OK
+nginx-bad-request  nftables
+nginx-botsearch    nftables
+nginx-waf          nftables, lab-alert
+== manual ban test on a Day 1 jail ==
+banned: attacker=000  operator=200
+unbanned: attacker=200
+UFW rules added by Fail2ban: 0

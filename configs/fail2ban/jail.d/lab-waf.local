@@ -1,0 +1,14 @@
+# Day 5 lab: ban clients that keep hitting the WAF. nftables, not ufw (see D5-F01). Alert on every ban.
+[nginx-waf]
+enabled   = true
+backend   = auto
+filter    = nginx-waf
+logpath   = /var/log/nginx/lab-access.log
+port      = http,https
+banaction = nftables
+action    = %(action_)s
+            lab-alert[name=%(__name__)s]
+maxretry  = 5
+findtime  = 10m
+bantime   = 1h
+ignoreip  = 127.0.0.1/32

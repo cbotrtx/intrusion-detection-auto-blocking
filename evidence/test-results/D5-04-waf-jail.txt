@@ -1,0 +1,30 @@
+backslashes in filter: 0
+403 lines in log (grep): 14
+== fail2ban-regex ==
+Failregex: 14 total
+|-  #) [# of hits] regular expression
+|   1) [14] ^<HOST> user=[^ ]+ [^ ]+ host=[^ ]+ "[^"]*" status=403 bytes=
+Date template hits:
+|- [# of hits] date format
+|  [92] ExYear(?P<_sep>[-/.])Month(?P=_sep)Day(?:T|  ?)24hour:Minute:Second(?:[.,]Microseconds)?(?:\s*Zone offset)?
+Lines: 92 lines, 0 ignored, 14 matched, 78 missed
+[processed in 0.01 sec]
+
+== config test ==
+OK: configuration test is successful
+== reload ==
+OK
+|- Number of jail:	3
+`- Jail list:	nginx-bad-request, nginx-botsearch, nginx-waf
+== nginx-waf ==
+Status for the jail: nginx-waf
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/var/log/nginx/lab-access.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	
+The jail nginx-waf has the following actions:
+nftables
